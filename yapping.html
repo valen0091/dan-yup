@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>dan yap</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png" type="png">
+</head>
+<body>
+    <nav class="nav-bar">
+    <a href="#"><img src="logo.png" alt="Logo" class="nav-logo"></a>
+    
+    <ul class="ul-nav">
+        <li class="li-nav"><a href="#">Home</a></li>
+        <li class="li-nav"><a href="meme.html">Meme</a></li>
+        <li class="li-nav"><a href="empty.html">Don't Click</a></li>
+    </ul>
+</nav>
+
+
+    <!-- Gambar klik menuju YouTube -->
+    <a href="https://youtu.be/GhX6UeQCWoI?si=xg380nGt7MUpSmUg" target="_blank">
+        <img src="yapping.jpeg" width="30%" height="30%" class="img" alt="Yapping Video">
+    </a>
+
+    <!-- Link pengertian Yapping -->
+    <p class="p">
+        <a href="#" id="yapping-link">Klik di sini untuk tahu arti "Yapping"</a>
+    </p>
+
+    <!-- Tempat munculnya teks Yapping -->
+    <div id="yapping-result" style="display:none;"></div>
+
+    <!-- SCRIPT aman di akhir BODY -->
+    <script>
+    // Tunggu DOM siap
+    document.addEventListener('DOMContentLoaded', function() {
+        const link = document.getElementById('yapping-link');
+        const resultDiv = document.getElementById('yapping-result');
+
+        link.addEventListener('click', function(e) {
+            e.preventDefault(); // mencegah reload halaman
+
+            resultDiv.innerHTML = `
+                <p><strong>Yapping</strong> berasal dari kata bahasa Inggris "yap", yang berarti mengoceh atau berbicara terus-menerus.</p>
+                <p>Dalam konteks media sosial, yapping sering menggambarkan seseorang yang:</p>
+                <ul>
+                    <li>Suka ngomong panjang lebar</li>
+                    <li>Banyak cerita random</li>
+                    <li>Cerewet tapi lucu</li>
+                    <li>Kadang nyerocos tanpa henti</li>
+                </ul>
+                <p>Contoh kalimat:</p>
+                <ul>
+                    <li>"Dia yapping mulu kalau udah nyaman."</li>
+                    <li>"Bro mulai yapping lagi…"</li>
+                    <li>"Stop yapping 😭."</li>
+                </ul>
+                <button id="close-btn">Tutup</button>
+            `;
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+            // Tombol tutup
+            document.getElementById('close-btn').addEventListener('click', function() {
+                resultDiv.style.display = 'none';
+            });
+        });
+    });
+    </script>
+</body>
+</html>
